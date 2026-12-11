@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prato em Equilíbrio</title>
+<meta name="description" content="Coma bem sem dieta restritiva, usando o que você já tem em casa.">
+<meta name="theme-color" content="#103F32">
+<meta name="trustpilot-one-time-domain-verification-id" content="f7685e40-2296-423f-a497-b55de40b0c7f"/>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{
+  --g:#103F32; --gd:#0B2B22; --o:#D9552B; --c:#F7F2E8; --y:#DCE8D9; --cz:#66736D; --t:#0B2B22;
+  --r:20px; --r-sm:12px; --pad:clamp(16px,4vw,40px);
+  --sombra:0 10px 30px rgba(11,43,34,.10);
+  --bar:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--c);color:var(--t);font:400 .95rem/1.65 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;color:var(--g);line-height:1.12;letter-spacing:-.02em;margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit}
+img{max-width:100%}
+.wrap{width:min(1120px,100% - 2*var(--pad));margin:0 auto}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+
+/* ===== Cabeçalho ===== */
+.top{position:sticky;top:0;z-index:40;background:var(--gd);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:600 1.1rem/1 Fraunces,serif}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
+.nav{display:none;gap:6px}
+.nav a{padding:9px 16px;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .2s}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a.dest{background:var(--o)}
+.burger{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.35rem;cursor:pointer}
+
+/* ===== Drawer ===== */
+.ov{position:fixed;inset:0;background:rgba(11,43,34,.55);opacity:0;visibility:hidden;transition:.25s;z-index:60}
+.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--gd);color:#fff;z-index:61;transform:translateX(100%);transition:transform .28s;padding:calc(18px + env(safe-area-inset-top)) 22px 22px;display:flex;flex-direction:column;gap:6px;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer .x{align-self:flex-end;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:48px;height:48px}
+.drawer a{color:#fff;text-decoration:none;font:500 1.15rem Fraunces,serif;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer a:hover{color:var(--y)}
+
+/* ===== Tipografia e botões ===== */
+section{padding:clamp(36px,7vw,72px) 0}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--o);margin-bottom:12px}
+.display{font-size:clamp(2.6rem,6vw,4.6rem)}
+.bq{font-size:clamp(1.8rem,3.5vw,2.7rem)}
+.display em,.bq em{color:var(--o);font-style:italic}
+.lead{font-size:1.02rem;max-width:520px;margin:16px 0 26px;color:var(--cz)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;border-radius:999px;padding:0 26px;font-weight:600;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;font-size:.92rem;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--o);box-shadow:0 8px 20px rgba(217,85,43,.28)}
+.btn.o:hover{background:#c24a23}
+.btn.l{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn:disabled{opacity:.5}
+
+/* ===== Hero ===== */
+.hero{background:var(--g);color:#fff;overflow:hidden;padding-bottom:clamp(24px,5vw,56px)}
+.hero h1{color:#fff}
+.hero .lead{color:#cfe0d6}
+.hero .eyebrow{color:#f0875f}
+.hero-g{display:grid;gap:8px;align-items:center}
+.hero-img{width:100%;max-width:560px;aspect-ratio:1/1;object-fit:contain;justify-self:center;filter:drop-shadow(0 28px 36px rgba(0,0,0,.45))}
+.tag{margin-top:20px;font-family:Fraunces,serif;font-style:italic;color:#cfe0d6}
+
+/* ===== Cards ===== */
+.card{background:#fff;border-radius:var(--r);padding:clamp(18px,3vw,30px);box-shadow:var(--sombra)}
+.card.y{background:var(--y)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g)}
+.meta span{background:var(--y);border-radius:999px;padding:4px 11px}
+.tip{background:var(--y);color:var(--gd);border-radius:var(--r-sm);padding:12px 16px;margin:16px 0}
+.md h4{margin:18px 0 6px;font-size:1.1rem}.md p{margin:6px 0}.md ol{padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+details{border-top:1px solid rgba(16,63,50,.15);padding:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--g);min-height:32px}
+.cardimg{width:100%;max-height:260px;object-fit:cover;border-radius:var(--r-sm);margin-bottom:14px}
+.aviso{font-size:.8rem;color:var(--cz)}
+.faltam{font-size:.85rem;color:var(--cz)}
+
+/* ===== Minha cozinha ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:10px 18px;min-height:44px;border-radius:999px;background:#fff;border:1.5px solid #e4ddcc;cursor:pointer;font-weight:500;user-select:none;transition:.2s}
+.chip span:hover{border-color:var(--g)}
+.chip input:checked+span{background:var(--g);color:#fff;border-color:var(--g)}
+.chip input:checked+span::before{content:"✓ "}
+.chip input:focus-visible+span{outline:3px solid var(--o);outline-offset:2px}
+.recs{display:grid;gap:14px;margin-top:22px}
+.pct{font-weight:700;color:var(--o)}
+
+/* ===== Progresso ===== */
+.pg{display:grid;gap:18px}
+.big{font:700 2.1rem Fraunces,serif;color:var(--g)}
+.prods{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:20px}
+
+/* ===== Avaliação ===== */
+.aval{background:var(--gd);color:#fff;border-radius:28px;padding:clamp(32px,6vw,56px) 24px;text-align:center}
+.aval h2{color:#fff}
+.aval p{color:#cfe0d6;max-width:46ch;margin:12px auto 24px}
+.stars{color:#00b67a;font-size:1.6rem;letter-spacing:.2em;margin-bottom:8px}
+
+/* ===== Rodapé ===== */
+footer{background:var(--gd);color:#fff;padding:48px 0 calc(28px + env(safe-area-inset-bottom))}
+.sub{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.sub input[type=email]{flex:1 1 220px;min-height:48px;padding:0 20px;border-radius:999px;border:0}
+.sub .btn{background:var(--o)}
+.fine{font-size:.82rem;color:#b9cbc0;margin-top:18px}
+.fine button,.fine a{background:none;border:0;color:var(--y);text-decoration:underline;cursor:pointer;padding:0}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--gd);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:90;max-width:90vw;text-align:center;pointer-events:none}
+#msg.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Cookies ===== */
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin-left:auto;background:#fff;border-radius:var(--r);box-shadow:0 18px 40px rgba(11,43,34,.28);padding:20px;z-index:80;max-height:86vh;overflow:auto}
+#ck[hidden]{display:none}
+#ck h3{font-size:1.2rem;margin-bottom:6px}
+.ckr{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(16,63,50,.12)}
+.ckr small{display:block;color:var(--cz)}
+.ckr input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:3px}
+
+/* ===== Admin ===== */
+#adm{display:none;padding:40px 0;background:var(--c);min-height:100vh}
+body.adm #adm{display:block}body.adm main,body.adm footer,body.adm .top,body.adm .inferior{display:none}
+.adm-box{background:#fff;border-radius:var(--r);box-shadow:var(--sombra);padding:clamp(18px,4vw,32px);margin-top:18px}
+#adm textarea{width:100%;min-height:200px;border-radius:var(--r-sm);border:1.5px solid #e4ddcc;padding:12px;font:.85rem/1.5 ui-monospace,monospace;background:var(--c)}
+#adm select{min-height:44px;padding:0 12px;border-radius:var(--r-sm);margin:10px 0;border:1.5px solid #e4ddcc;background:#fff}
+#aout{white-space:pre-wrap;background:var(--gd);color:#dce8d9;border-radius:var(--r-sm);padding:14px;font-size:.82rem;overflow:auto;max-height:320px}
+
+/* ===== Navegação inferior (mobile) ===== */
+.inferior{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 -6px 20px rgba(11,43,34,.12);padding-bottom:env(safe-area-inset-bottom)}
+.inferior a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--bar);font-size:.72rem;font-weight:500;color:var(--cz);text-decoration:none}
+.inferior a span{font-size:1.25rem;line-height:1}
+.inferior a:active,.inferior a.on{color:var(--o)}
+body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+#msg,#ck{margin-bottom:calc(var(--bar) + 4px)}
+
+/* ===== Responsivo ===== */
+@media(max-width:480px){.btn{width:100%}.big{font-size:1.8rem}.brand span{font-size:1rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .chips::-webkit-scrollbar{display:none}.chip{flex:none;scroll-snap-align:start}
+  .hero-img{max-width:92%;margin-right:-8%}}
+@media(min-width:769px){.hero-g{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr 1fr}.recs{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.nav{display:flex}.burger{display:none}.inferior{display:none}
+  body{padding-bottom:0}#msg,#ck{margin-bottom:0}}
+@media(min-width:1441px){html{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#minha-cozinha">Ir para Minha cozinha</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img data-logo alt="" width="40" height="40"><span>prato em equilíbrio</span></a>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#inicio" class="dest">Início</a>
+    <a href="#dica-do-dia">Dica do dia</a>
+    <a href="#minha-cozinha">Minha cozinha</a>
+    <a href="#progresso">Desafio</a>
+    <a href="#avaliacao">Avaliar</a>
+    <a href="#receber">E-mail</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false" aria-controls="dw">☰</button>
+</div></header>
+
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="dw" aria-label="Menu principal" aria-hidden="true">
+  <button class="x" id="dx" aria-label="Fechar menu">✕</button>
+  <a href="#inicio">Início</a>
+  <a href="#dica-do-dia">Dica do dia</a>
+  <a href="#minha-cozinha">Minha cozinha</a>
+  <a href="#progresso">Sequência e desafio</a>
+  <a href="#recomendados" id="lkrec" hidden>Recomendações</a>
+  <a href="#avaliacao">Avaliar no Trustpilot</a>
+  <a href="#receber">Receber por e-mail</a>
+</nav>
+
+<main id="inicio">
+<section class="hero"><div class="wrap hero-g">
+  <div>
+    <div class="eyebrow">Comida de verdade, sem extremos</div>
+    <h1 class="display">Coma bem.<br><em>Sem dieta.</em><br>Sem culpa.</h1>
+    <p class="lead">Receitas práticas, saborosas e equilibradas para o seu dia a dia. Marque o que você tem em casa e veja refeições possíveis, do jeito simples.</p>
+    <a class="btn o" href="#minha-cozinha" id="cta">Montar meu prato</a>
+    <div class="tag">Não é dieta. É repertório.</div>
+  </div>
+  <img class="hero-img" data-logo-big src="img/Pratodestaque.png" alt="Prato equilibrado com frango grelhado, abacate, tomate, cenoura e folhas" width="560" height="560" fetchpriority="high">
+</div></section>
+
+<section id="dica-do-dia"><div class="wrap">
+  <div class="eyebrow">Dica do dia</div>
+  <article class="card" id="dica"><p>Carregando a dica de hoje…</p></article>
+  <div id="ant"></div>
+</div></section>
+
+<section id="minha-cozinha" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Ferramenta principal</div>
+  <h2 class="bq">Minha <em>cozinha.</em></h2>
+  <p class="lead">Marque o que você tem em casa. Sua lista fica salva neste aparelho, sem cadastro.</p>
+  <div class="chips" id="chips" role="group" aria-label="Ingredientes disponíveis"></div>
+  <div class="row"><button class="btn" id="sug">Sugerir refeições</button><button class="btn l" id="lim">Limpar</button></div>
+  <div class="recs" id="recs" aria-live="polite"></div>
+</div></section>
+
+<section id="progresso" style="padding-top:0"><div class="wrap pg">
+  <div class="card y"><div class="eyebrow" style="color:var(--gd)">Sua sequência</div>
+    <div class="big" id="stk">🔥 …</div><div class="big" id="vis" style="font-size:1.3rem;margin-top:6px">✓ …</div>
+    <p class="aviso" style="color:var(--gd)">Perdeu um dia? Tudo bem. Aqui ninguém zera.</p></div>
+  <div class="card" id="des"><div class="eyebrow">Desafio da semana</div><p>Carregando…</p></div>
+</div></section>
+
+<section id="recomendados" hidden><div class="wrap">
+  <div class="eyebrow">Para guardar</div>
+  <h2 class="bq">Coisas que a gente <em>usa e recomenda.</em></h2>
+  <p class="aviso">Atenção: os links abaixo são de afiliado. Se você comprar, podemos receber uma comissão, sem custo extra para você.</p>
+  <div class="prods" id="prods"></div>
+</div></section>
+
+<section id="avaliacao" style="padding-top:0"><div class="wrap">
+  <div class="aval">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h2 class="bq">Gostou do Prato em Equilíbrio?</h2>
+    <p>Sua avaliação ajuda outras pessoas a descobrirem o projeto. Leva menos de um minuto.</p>
+    <a class="btn o" href="https://br.trustpilot.com/evaluate/pratoemequilibrio.netlify.app" target="_blank" rel="noopener noreferrer">Avaliar no Trustpilot</a>
+  </div>
+</div></section>
+</main>
+
+<footer id="receber"><div class="wrap">
+  <h3 class="bq" style="color:#fff;font-size:clamp(1.6rem,3vw,2.2rem)">Uma dica por semana, <em style="color:#f0875f">no seu e-mail.</em></h3>
+  <form class="sub" id="fm">
+    <label class="sr" for="em">Seu e-mail</label>
+    <input type="email" id="em" placeholder="seu@email.com" required autocomplete="email">
+    <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn" type="submit">Quero receber</button>
+  </form>
+  <button class="btn l" id="pushbtn" style="color:#fff;border-color:#fff" hidden>🔔 Ativar lembretes no aparelho</button>
+  <p class="fine">Conteúdo educativo, não prescrição médica. Você conhece sua realidade melhor que qualquer aplicativo. Cancele o e-mail quando quiser. <button id="ckopen">Preferências de cookies</button> · <a href="https://br.trustpilot.com/evaluate/pratoemequilibrio.netlify.app" target="_blank" rel="noopener noreferrer">Avaliar o site</a></p>
+</div></footer>
+
+<nav class="inferior" aria-label="Navegação rápida">
+  <a href="#inicio" class="on"><span>⌂</span>Início</a>
+  <a href="#minha-cozinha"><span>🍽</span>Cozinha</a>
+  <a href="#dica-do-dia"><span>💡</span>Dicas</a>
+  <a href="#avaliacao"><span>★</span>Avaliar</a>
+</nav>
+
+<!-- cookies -->
+<div id="ck" role="dialog" aria-labelledby="ckt" hidden>
+  <h3 id="ckt">Um cafezinho de privacidade</h3>
+  <p style="margin:0 0 8px">Você escolhe o que a gente pode usar. Pode mudar de ideia quando quiser.</p>
+  <div class="ckr"><div><b>Essenciais</b><small>Fazem o site funcionar: guardar suas preferências e proteger contra spam. Sempre ativos.</small></div><input type="checkbox" checked disabled aria-label="Essenciais, sempre ativos"></div>
+  <div class="ckr"><div><b>Analytics</b><small>Google Analytics: páginas visitadas, tempo e tipo de aparelho. Não identifica você individualmente.</small></div><input type="checkbox" id="ckA" aria-label="Analytics"></div>
+  <div class="ckr"><div><b>Marketing</b><small>Nos links de afiliado (Hotmart, Mercado Livre), permite que as plataformas saibam que você veio daqui.</small></div><input type="checkbox" id="ckM" aria-label="Marketing"></div>
+  <div class="row"><button class="btn" id="ckAll">Aceitar tudo</button><button class="btn l" id="ckEss">Só essenciais</button><button class="btn l" id="ckSave">Salvar preferências</button></div>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<!-- área admin: rota oculta, sem link no menu -->
+<div id="adm"><div class="wrap">
+  <a href="#inicio" class="aviso">← Voltar ao site</a>
+  <h2 class="bq" style="margin:14px 0">Gestão</h2>
+  <div class="adm-box">
+  <div id="alogin"><p>Entre com a conta Google autorizada.</p><div id="gbtn"></div><p id="aerr" class="aviso"></p></div>
+  <div id="apanel" hidden>
+    <label for="aact"><b>Ação</b></label><br>
+    <select id="aact"></select>
+    <textarea id="apl" spellcheck="false" aria-label="Conteúdo JSON da ação"></textarea>
+    <div class="row"><button class="btn" id="arun">Executar</button><button class="btn l" id="aexit">Sair</button></div>
+    <pre id="aout"></pre>
+  </div>
+  </div>
+</div></div>
+
+<script>
+/* ========= CONFIGURAÇÃO (preencha) ========= */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbyGCDzYQ61GS5xNCUIRnv6qbhU43E4QkTLOseiUoBvGe73fjX3F02B1x1_sKOErGQiajw/exec',
+  GOOGLE_CLIENT_ID: '16442658168-k88k32aah0ngo6o0av8kdnsrksujfgk0.apps.googleusercontent.com',            // Client ID do Google Cloud (login do admin)
+  LOGO_URL: 'logo-small.png',      // Netlify: 'logo-small.png' | Drive: 'https://drive.google.com/uc?export=view&id=SEU_ID'
+  GA4_ID: '',                      // ex.: 'G-XXXXXXXXXX'
+  VAPID_KEY: 'BFw6FAceo-n1NdKZT1z_Kl2s1cu94pRbxQDHGm1Fy4mv2dXdAq8vOr29aMwLdhb-H34_aApl6qlqWHBYaeK0VUo',                   // Firebase > Cloud Messaging > Web Push
+  FIREBASE: { apiKey:'AIzaSyAwdtfq7TTe4aJ6vVOCdKMxnI_03J5kSqw', authDomain:'prato-em-equilibrio-64064.firebaseapp.com', projectId:'prato-em-equilibrio-64064', messagingSenderId:'156772663616', appId:'1:156772663616:web:65ba5ea90b443933af3aa5' }
+};
+const ROTA_ADMIN = '#/gestao-x7k2';
+const INGREDIENTES = ['arroz','feijão','ovo','tomate','cebola','alho','macarrão','batata','cenoura','frango','carne moída','leite','queijo','pão','banana','maçã','farinha de trigo','farinha de mandioca','milho','couve','abobrinha','chuchu','repolho','alface','macaxeira','linguiça','sardinha','atum','aveia','fubá','cuscuz','mamão','laranja','limão','manteiga','açúcar','café','abóbora','ervilha','beterraba'];
+
+/* ========= utilitários ========= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const fmt = d => d.toLocaleDateString('sv-SE');
+const hoje = () => fmt(new Date());
+let tmr; function aviso(t) { const m = $('#msg'); m.textContent = t; m.classList.add('on'); clearTimeout(tmr); tmr = setTimeout(() => m.classList.remove('on'), 3800); }
+
+/** Markdown mínimo e seguro: escapa tudo e só então aplica ##, listas numeradas e **negrito**. */
+function md(s) {
+  let o = '', ol = false, m;
+  esc(s).split('\n').forEach(l => {
+    if ((m = l.match(/^##\s+(.*)/))) { if (ol) { o += '</ol>'; ol = false; } o += '<h4>' + m[1] + '</h4>'; }
+    else if ((m = l.match(/^\d+\.\s+(.*)/))) { if (!ol) { o += '<ol>'; ol = true; } o += '<li>' + m[1] + '</li>'; }
+    else if (l.trim()) { if (ol) { o += '</ol>'; ol = false; } o += '<p>' + l + '</p>'; }
+  });
+  return (o + (ol ? '</ol>' : '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+
+/* ========= API ========= */
+async function apiGet(action, params = {}) {
+  const r = await fetch(CONFIG.API_URL + '?' + new URLSearchParams({ action, ...params }));
+  return r.json();
+}
+async function apiPost(action, payload = {}, token = '') {
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, payload, id_token: token }) });
+  return r.json();
+}
+
+/* ========= logo (com plano B se a imagem falhar) ========= */
+document.querySelectorAll('[data-logo]').forEach(i => { i.src = CONFIG.LOGO_URL; i.onerror = () => { i.onerror = null; i.src = 'logo-small.png'; }; });
+
+/* ========= drawer à direita ========= */
+const dw = $('#dw'), ov = $('#ov'), bg = $('#bg');
+function drawer(abrir) {
+  dw.classList.toggle('on', abrir); ov.classList.toggle('on', abrir);
+  bg.setAttribute('aria-expanded', abrir); dw.setAttribute('aria-hidden', !abrir);
+  document.body.style.overflow = abrir ? 'hidden' : '';
+  (abrir ? $('#dx') : bg).focus();
+}
+bg.onclick = () => drawer(true); $('#dx').onclick = ov.onclick = () => drawer(false);
+dw.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer(false)));
+document.addEventListener('keydown', e => {
+  if (!dw.classList.contains('on')) return;
+  if (e.key === 'Escape') return drawer(false);
+  if (e.key === 'Tab') {  // foco preso dentro do drawer
+    const f = [...dw.querySelectorAll('button,a:not([hidden])')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+});
+
+/* ========= cookies ========= */
+function carregarGA() {
+  if (!CONFIG.GA4_ID || window.__ga) return; window.__ga = 1;
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.GA4_ID);
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', CONFIG.GA4_ID, { anonymize_ip: true });
+}
+function aplicarConsent() {
+  const c = ls.get('cookie_consent_v1', null); if (!c) return;
+  if (c.analytics) carregarGA();                       // analytics SÓ depois do consentimento
+  document.querySelectorAll('a[data-afiliado]').forEach(a => { a.rel = c.marketing ? 'sponsored noopener' : 'sponsored noopener noreferrer'; });
+}
+function salvarConsent(a, m) { ls.set('cookie_consent_v1', { analytics: a, marketing: m, ts: Date.now() }); $('#ck').hidden = true; aplicarConsent(); aviso('Preferências salvas.'); }
+function abrirCookies() { const c = ls.get('cookie_consent_v1', {}); $('#ckA').checked = !!c.analytics; $('#ckM').checked = !!c.marketing; $('#ck').hidden = false; }
+$('#ckAll').onclick = () => salvarConsent(true, true);
+$('#ckEss').onclick = () => salvarConsent(false, false);
+$('#ckSave').onclick = () => salvarConsent($('#ckA').checked, $('#ckM').checked);
+$('#ckopen').onclick = abrirCookies;
+if (!ls.get('cookie_consent_v1', null)) $('#ck').hidden = false; else aplicarConsent();
+
+/* ========= pilar 1: dica do dia ========= */
+function htmlDica(d, aberto) {
+  const vistas = ls.get('dicas_vistas_v1', []);
+  const img = okUrl(d.imagem_url);
+  return (img ? `<img class="cardimg" src="${esc(img)}" alt="" loading="lazy">` : '') +
+    `<div class="meta"><span>${esc(d.categoria)}</span><span>${esc(d.nivel)}</span><span>${esc(d.duracao_min)} min</span></div>
+     <h2 class="bq" style="font-size:clamp(1.5rem,3vw,2.1rem)">${esc(d.titulo)}</h2>
+     <p>${esc(d.resumo)}</p>
+     ${d.dica_rapida ? `<div class="tip"><b>Dica rápida:</b> ${esc(d.dica_rapida)}</div>` : ''}
+     <details ${aberto ? 'open' : ''}><summary>Ler a dica completa</summary><div class="md">${md(d.conteudo_md)}</div></details>
+     <div class="row"><button class="btn ${vistas.includes(d.dia) ? 'l' : ''}" data-aprendi="${esc(d.dia)}">${vistas.includes(d.dia) ? '✓ Aprendida' : 'Marcar como aprendida'}</button></div>`;
+}
+async function carregarDica() {
+  const box = $('#dica');
+  try {
+    const j = await apiGet('dica_do_dia');
+    if (!j.ok || !j.data) { box.innerHTML = '<p>Ainda não há dica publicada. Volte amanhã!</p>'; return; }
+    box.innerHTML = htmlDica(j.data) + '<div class="row"><button class="btn l" id="vant">Ver dicas anteriores</button></div>';
+    $('#vant').onclick = carregarAnteriores;
+  } catch (e) { box.innerHTML = '<p>Não consegui carregar agora. Confira sua conexão e tente de novo.</p>'; }
+}
+async function carregarAnteriores() {
+  const el = $('#ant'); if (el.innerHTML) { el.innerHTML = ''; return; }
+  try {
+    const j = await apiGet('dicas_anteriores');
+    el.innerHTML = '<div class="card" style="margin-top:16px">' + (j.data || []).map(d =>
+      `<details><summary>${esc(d.dia)} · ${esc(d.titulo)}</summary>${htmlDica(d, true)}</details>`).join('') + '</div>';
+  } catch (e) { aviso('Não consegui carregar as dicas anteriores.'); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-aprendi]'); if (!b) return;
+  const v = ls.get('dicas_vistas_v1', []), d = b.dataset.aprendi;
+  if (!v.includes(d)) v.push(d); ls.set('dicas_vistas_v1', v);
+  b.textContent = '✓ Aprendida'; b.classList.add('l'); pintarProgresso();
+});
+
+/* ========= pilar 2: minha cozinha ========= */
+const sel = new Set(ls.get('minha_cozinha_v1', []));
+$('#chips').innerHTML = INGREDIENTES.map((n, i) =>
+  `<label class="chip"><input type="checkbox" value="${esc(n)}" ${sel.has(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('');
+$('#chips').addEventListener('change', e => {
+  e.target.checked ? sel.add(e.target.value) : sel.delete(e.target.value);
+  ls.set('minha_cozinha_v1', [...sel]);
+});
+$('#lim').onclick = () => { sel.clear(); ls.set('minha_cozinha_v1', []); document.querySelectorAll('#chips input').forEach(i => i.checked = false); $('#recs').innerHTML = ''; };
+$('#sug').onclick = async () => {
+  const box = $('#recs');
+  if (!sel.size) { box.innerHTML = '<p>Marque pelo menos um ingrediente para começar.</p>'; return; }
+  box.innerHTML = '<p>Procurando refeições…</p>';
+  try {
+    const j = await apiGet('receitas_por_ingredientes', { ingredientes: JSON.stringify([...sel]) });
+    if (!j.ok) throw 0;
+    box.innerHTML = j.data.length ? j.data.map(r => `<article class="card">
+      <div class="pct">${esc(r.match_pct)}% com o que você tem</div>
+      <h3 style="margin:6px 0">${esc(r.titulo)}</h3>
+      <div class="meta"><span>${esc(r.tempo_min)} min</span><span>${esc(r.porcoes)} porções</span></div>
+      ${r.faltando.length ? `<p class="faltam">Falta: ${r.faltando.map(esc).join(', ')}</p>` : '<p class="faltam">Você tem tudo!</p>'}
+      <details><summary>Como fazer</summary><div class="md">${md(r.modo_preparo_md)}</div></details></article>`).join('')
+      : '<p>Nenhuma receita com esses itens ainda. Marque mais algum ingrediente.</p>';
+  } catch (e) { box.innerHTML = '<p>Não consegui buscar agora. Tente de novo em instantes.</p>'; }
+};
+$('#cta').addEventListener('click', e => { e.preventDefault(); $('#minha-cozinha').scrollIntoView({ behavior: 'smooth' }); });
+
+/* ========= pilar 3: sequência (não punitiva) ========= */
+function registrarVisita() {
+  let d = (ls.get('streak_v1', { dias: [] }).dias || []);
+  if (!d.includes(hoje())) d.push(hoje());
+  ls.set('streak_v1', { dias: d.slice(-30) });
+}
+function pintarProgresso() {
+  const S = new Set(ls.get('streak_v1', { dias: [] }).dias || []);
+  let seq = 0, x = new Date(); while (S.has(fmt(x))) { seq++; x.setDate(x.getDate() - 1); }
+  let l7 = 0; for (let i = 0; i < 7; i++) { const y = new Date(); y.setDate(y.getDate() - i); if (S.has(fmt(y))) l7++; }
+  $('#stk').textContent = seq >= l7 ? `🔥 ${seq} ${seq === 1 ? 'dia' : 'dias'} seguidos` : `🔥 ${l7} de 7 dias`;
+  $('#vis').textContent = `✓ ${(ls.get('dicas_vistas_v1', [])).length} dicas aprendidas`;
+}
+
+/* ========= pilar 4: desafio da semana ========= */
+async function carregarDesafio() {
+  const box = $('#des');
+  try {
+    const j = await apiGet('desafio_semana');
+    if (!j.ok || !j.data) { box.innerHTML = '<div class="eyebrow">Desafio da semana</div><p>Em breve, um novo desafio.</p>'; return; }
+    const d = j.data, ok = ls.get('desafios_ok_v1', []).includes(d.id);
+    box.innerHTML = `<div class="eyebrow">Desafio da semana</div><h3 style="margin-bottom:8px">${esc(d.titulo)}</h3>
+      <p>${esc(d.descricao)}</p><p class="faltam"><b>Como participar:</b> ${esc(d.como_participar)}</p>
+      <div class="row"><button class="btn ${ok ? 'l' : 'o'}" id="dok">${ok ? '✓ Completo' : 'Marcar como completo'}</button></div>`;
+    $('#dok').onclick = ev => {
+      const v = ls.get('desafios_ok_v1', []); if (!v.includes(d.id)) v.push(d.id); ls.set('desafios_ok_v1', v);
+      ev.target.textContent = '✓ Completo'; ev.target.className = 'btn l'; aviso('Desafio completo. Parabéns!');
+    };
+  } catch (e) { box.innerHTML = '<div class="eyebrow">Desafio da semana</div><p>Não consegui carregar agora.</p>'; }
+}
+
+/* ========= produtos recomendados (aparece só se houver) ========= */
+async function carregarProdutos() {
+  try {
+    const j = await apiGet('produtos_recomendados');
+    const l = (j.data || []).filter(p => okUrl(p.link_afiliado).startsWith('https'));
+    if (!l.length) return;
+    $('#prods').innerHTML = l.map(p => { const im = okUrl(p.imagem_url);
+      return `<article class="card">${im ? `<img class="cardimg" src="${esc(im)}" alt="" loading="lazy">` : ''}
+      <h3>${esc(p.titulo)}</h3><p class="faltam">${esc(p.subtitulo)}</p><p>${esc(p.descricao_curta)}</p>
+      <p><b>${esc(p.preco_exibido)}</b> <span class="aviso">· link de afiliado</span></p>
+      <a class="btn o" data-afiliado target="_blank" href="${esc(p.link_afiliado)}">Ver na ${esc(p.plataforma)}</a></article>`; }).join('');
+    $('#recomendados').hidden = false; $('#lkrec').hidden = false; aplicarConsent();
+  } catch (e) { /* sem produtos: seção continua oculta */ }
+}
+
+/* ========= pilar 5: e-mail ========= */
+$('#fm').onsubmit = async e => {
+  e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+  try { const j = await apiPost('inscrever_email', { email: $('#em').value, website: $('#hp').value });
+    aviso(j.ok ? (j.message || 'Inscrição feita!') : (j.error || 'Não foi possível inscrever.')); if (j.ok) e.target.reset();
+  } catch (err) { aviso('Sem conexão. Tente de novo.'); }
+  b.disabled = false;
+};
+
+/* ========= push (FCM) ========= */
+const carregarJS = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+if (CONFIG.FIREBASE.apiKey && 'PushManager' in window && 'serviceWorker' in navigator) {
+  $('#pushbtn').hidden = false;
+  $('#pushbtn').onclick = async () => {
+    try {
+      if (await Notification.requestPermission() !== 'granted') return aviso('Tudo bem, sem lembretes.');
+      const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      await carregarJS(v + 'firebase-app-compat.js'); await carregarJS(v + 'firebase-messaging-compat.js');
+      firebase.initializeApp(CONFIG.FIREBASE);
+      const reg = await navigator.serviceWorker.ready;
+      const token = await firebase.messaging().getToken({ vapidKey: CONFIG.VAPID_KEY, serviceWorkerRegistration: reg });
+      const j = await apiPost('salvar_push_subscription', { token });
+      aviso(j.ok ? 'Lembretes ativados!' : 'Não consegui ativar.');
+    } catch (e) { console.error(e); aviso('Erro: ' + (e.code || e.message || e)); }
+  };
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/service-worker.js');
+
+/* ========= rota oculta do admin (#/gestao-x7k2) ========= */
+let tok = '';
+const EXEMPLOS = {
+  admin_dashboard: '{}',
+  admin_importar_json_dicas: '{\n "versao": "1.0",\n "aulas": []\n}',
+  admin_publicar_dica: '{ "id": 1, "publicado": true }',
+  admin_criar_receita: '{ "titulo": "", "ingredientes": ["arroz"], "modo_preparo_md": "1. ...", "tempo_min": 20, "porcoes": 2, "tags": [] }',
+  admin_criar_produto_recomendado: '{ "titulo": "", "subtitulo": "", "descricao_curta": "", "link_afiliado": "https://", "plataforma": "hotmart", "preco_exibido": "", "ordem": 1 }',
+  admin_toggle_flag_precos: '{ "flag": "FEATURE_PRECOS", "valor": false }',
+  admin_listar_inscritos: '{}'
+};
+$('#aact').innerHTML = Object.keys(EXEMPLOS).map(k => `<option>${k}</option>`).join('');
+$('#aact').onchange = () => { $('#apl').value = EXEMPLOS[$('#aact').value]; };
+function sairAdmin() { tok = ''; $('#apanel').hidden = true; $('#alogin').hidden = false; $('#aout').textContent = ''; }
+function iniciarGIS() {
+  if (!CONFIG.GOOGLE_CLIENT_ID) { $('#aerr').textContent = 'GOOGLE_CLIENT_ID não configurado.'; return; }
+  const init = () => {
+    google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: async r => {
+      const j = await apiPost('admin_dashboard', {}, r.credential);   // o backend valida tudo
+      if (j.ok) { tok = r.credential; $('#alogin').hidden = true; $('#apanel').hidden = false; $('#aout').textContent = JSON.stringify(j.data, null, 2); $('#aact').onchange(); }
+      else $('#aerr').textContent = 'Acesso negado.';
+    } });
+    google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', locale: 'pt-BR' });
+  };
+  window.google && google.accounts ? init() : carregarJS('https://accounts.google.com/gsi/client').then(init);
+}
+$('#arun').onclick = async () => {
+  const acao = $('#aact').value; let payload;
+  try { payload = acao === 'admin_importar_json_dicas' ? { json: $('#apl').value } : JSON.parse($('#apl').value || '{}'); }
+  catch (e) { $('#aout').textContent = 'JSON inválido: ' + e.message; return; }
+  $('#aout').textContent = 'Executando…';
+  try { const j = await apiPost(acao, payload, tok);
+    if (!j.ok && j.error === 'não autorizado') { sairAdmin(); $('#aerr').textContent = 'Sessão expirada. Entre de novo.'; return; }
+    $('#aout').textContent = JSON.stringify(j, null, 2);
+  } catch (e) { $('#aout').textContent = 'Erro de conexão.'; }
+};
+$('#aexit').onclick = sairAdmin;
+function rota() {
+  const adm = location.hash === ROTA_ADMIN;
+  document.body.classList.toggle('adm', adm);
+  if (adm && !tok) iniciarGIS();
+}
+window.addEventListener('hashchange', rota);
+
+/* ========= início ========= */
+registrarVisita(); pintarProgresso(); rota();
+carregarDica(); carregarDesafio(); carregarProdutos();
+</script>
+</body>
+</html>
